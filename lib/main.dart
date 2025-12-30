@@ -37,8 +37,6 @@ Future<void> main() async {
     statusBarBrightness: Brightness.light,
   ));
 
-
-
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
