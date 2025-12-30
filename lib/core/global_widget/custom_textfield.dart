@@ -110,9 +110,9 @@ class CustomTextfield extends StatelessWidget {
             decoration: InputDecoration(
               hintText: hintext,
               hintTextDirection: textDirection ?? TextDirection.ltr,
-              isDense: true,
-              border: InputBorder.none,
-              contentPadding: EdgeInsets.zero,
+              isDense: true,               // removes default vertical padding
+              border: InputBorder.none,    // removes default border inside
+              contentPadding: EdgeInsets.zero, // zero padding inside
               prefixIcon: (isPrefix ?? true) && prefixIcon != null
                   ? Padding(
                 padding: EdgeInsets.zero,

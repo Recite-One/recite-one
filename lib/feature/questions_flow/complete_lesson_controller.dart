@@ -43,7 +43,7 @@ class CompleteLessonController extends GetxController {
           return;
         }
         if (isCheckpoint != null && isCheckpoint == "Checkpoint") {
-          Future.delayed(const Duration(seconds: 2), () {
+          Future.delayed(const Duration(seconds: 1), () {
             Get.to(CheckPointPassedScreen(lessonId: lessonId))?.then((_){
 
               Get.offAllNamed(AppRoutes.navBarScreen);
@@ -55,6 +55,7 @@ class CompleteLessonController extends GetxController {
             Get.to(AdditionalScoreScreen(lessonId: lessonId))?.then((_){
 
               Get.offAllNamed(AppRoutes.navBarScreen);
+
 
             });
           });

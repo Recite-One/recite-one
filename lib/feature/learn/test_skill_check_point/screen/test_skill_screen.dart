@@ -34,76 +34,76 @@ class TestSkillScreen extends StatelessWidget {
         centerTitle: true,
         leading: Icon(Icons.arrow_back_ios, size: getHeight(28)),
       ),      body: SafeArea(
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: getWidth(24)),
-        alignment: Alignment.center,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            SizedBox(height: getHeight(72)),
+        child: Container(
+          padding: EdgeInsets.symmetric(horizontal: getWidth(24)),
+          alignment: Alignment.center,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              SizedBox(height: getHeight(72)),
 
-            Align(
-              alignment: Alignment.center,
-              child: Image.asset(
-                IconsPath.checkpointIcon,
-                height: getHeight(203),
-                width: getWidth(172),
-                fit: BoxFit.cover,
+              Align(
+                alignment: Alignment.center,
+                child: Image.asset(
+                  IconsPath.checkpointIcon,
+                  height: getHeight(203),
+                  width: getWidth(172),
+                  fit: BoxFit.cover,
 
+                ),
               ),
-            ),
-            SizedBox(height: getHeight(20)),
+              SizedBox(height: getHeight(20)),
 
-            ///
-            CustomText(
-              text: "مَحَطَّة التَّقييم",
-              color: AppColors.primaryTextColor,
-              fontWeight: FontWeight.w800,
-              fontSize: getWidth(30),
-              textDirection: TextDirection.rtl,
-            ),
-
-            SizedBox(height: getHeight(8)),
-
-            ///
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: getWidth(50)),
-
-              child: CustomText(
-                text: " 75٪+ هي تذكرتُك للعبور إلى الفصل التالي ومواصلة رحلتك.",
+              ///
+              CustomText(
+                text: "مَحَطَّة التَّقييم",
+                color: AppColors.primaryTextColor,
+                fontWeight: FontWeight.w800,
+                fontSize: getWidth(30),
                 textDirection: TextDirection.rtl,
-                textAlign: TextAlign.center,
-                color: AppColors.textColor565f,
-                fontWeight: FontWeight.w600,
-                fontSize: getWidth(22),
               ),
-            ),
 
-            Spacer(),
+              SizedBox(height: getHeight(8)),
 
-            ///
-            CustomSubmitButton(
-              text: "ابدأ الاختبار",
-              onTap: () {
-                Get.to(
-                  QuestionCheck(
-                    lessonId: lessonId,
-                    questions: questions,
-                    isCheckpoint: isCheckpoint,
-                    isFinalCheckpoint: isFinalCheckpoint,
-                  ),
-                )?.then((_){
+              ///
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: getWidth(50)),
 
-                  Get.offAllNamed(AppRoutes.navBarScreen);
+                child: CustomText(
+                  text: " 75٪+ هي تذكرتُك للعبور إلى الفصل التالي ومواصلة رحلتك.",
+                  textDirection: TextDirection.rtl,
+                  textAlign: TextAlign.center,
+                  color: AppColors.textColor565f,
+                  fontWeight: FontWeight.w600,
+                  fontSize: getWidth(22),
+                ),
+              ),
 
-                });
-              },
-            ),
-            SizedBox(height: getHeight(24)),
-          ],
+              Spacer(),
+
+              ///
+              CustomSubmitButton(
+                text: "ابدأ الاختبار",
+                onTap: () {
+                  Get.to(
+                    QuestionCheck(
+                      lessonId: lessonId,
+                      questions: questions,
+                      isCheckpoint: isCheckpoint,
+                      isFinalCheckpoint: isFinalCheckpoint,
+                    ),
+                  )?.then((_){
+
+                    Get.offAllNamed(AppRoutes.navBarScreen);
+
+                  });
+                },
+              ),
+              SizedBox(height: getHeight(24)),
+            ],
+          ),
         ),
       ),
-    ),
     );
   }
 }

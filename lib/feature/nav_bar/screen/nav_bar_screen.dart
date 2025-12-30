@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -22,22 +21,18 @@ class NavBarScreen extends StatelessWidget {
 
     Get.put(TimeStatus());
 
-
-
-
-
     return Scaffold(
       body: GetX<NavBarController>(
         builder: (controller) => controller.screens[controller.currentIndex],
       ),
 
-      /// Bottom navigation using BottomAppBar for full control
       bottomNavigationBar: GetX<NavBarController>(
         builder: (controller) {
           return SafeArea(
-            bottom: true,
+            top: false,
+            bottom: false, // ignore top safe area
             child: Container(
-              padding: EdgeInsets.only(bottom: 0, top: 10, right: 10),
+              padding: EdgeInsets.only(bottom: 25, top: 10, right: 10),
               decoration: BoxDecoration(
                 color: AppColors.scaffoldBgColor,
                 boxShadow: [
@@ -53,7 +48,7 @@ class NavBarScreen extends StatelessWidget {
                   topRight: Radius.circular(16),
                 ),
               ),
-
+              // adjust as needed
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: List.generate(controller.activeIcons.length, (index) {

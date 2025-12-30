@@ -36,15 +36,13 @@ class OnboardingLearn extends StatelessWidget {
     ever(controller.isCheckOnBording, (bool value) {
       if (value) {
         Get.to(
-          () => QuestionCheck(
+              () => QuestionCheck(
             questions: questions,
             lessonId: lessonId,
             isCheckpoint: isCheckpoint,
             isFinalCheckpoint: isFinalCheckpoint,
           ),
-        )?.then((_) {
-          Get.offAllNamed(AppRoutes.navBarScreen);
-        });
+        );
       } else {
         Get.toNamed(AppRoutes.navBarScreen);
       }
@@ -100,7 +98,7 @@ class OnboardingLearn extends StatelessWidget {
 
                   if (isCheck) {
                     Get.to(
-                      () => QuestionCheck(
+                          () => QuestionCheck(
                         questions: questions,
                         lessonId: lessonId,
                         isCheckpoint: isCheckpoint,

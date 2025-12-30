@@ -36,6 +36,7 @@ class CheckPointPassedScreen extends StatelessWidget {
               controller.getScoreAndPercentageLesson(lessonId);
             }
 
+            // Safe int conversion for myScore
             final int score =
                 int.tryParse(controller.myScore.value.toString()) ?? 0;
 
@@ -44,6 +45,7 @@ class CheckPointPassedScreen extends StatelessWidget {
               children: [
                 SizedBox(height: getHeight(16)),
 
+                // Flag Image
                 Center(
                   child: Image.asset(
                     IconsPath.scoreFlag,
@@ -55,6 +57,7 @@ class CheckPointPassedScreen extends StatelessWidget {
 
                 SizedBox(height: getHeight(16)),
 
+                // Score Message based on condition
                 score < 74
                     ? Column(
                         children: [
@@ -184,16 +187,15 @@ class CheckPointPassedScreen extends StatelessWidget {
                   ],
                 ),
 
-
                 Spacer(),
 
+                // Continue Button
                 CustomSubmitButton(
                   text: "تابع",
                   onTap: () {
                     Get.offAllNamed(AppRoutes.navBarScreen);
                   },
                 ),
-
                 SizedBox(height: getHeight(24)),
               ],
             );

@@ -30,11 +30,7 @@ Future<void> main() async {
   await GetStorage.init();
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
     systemNavigationBarColor: Colors.white,
-    systemNavigationBarDividerColor: Colors.transparent,
     systemNavigationBarIconBrightness: Brightness.dark,
-    statusBarColor: Colors.transparent,
-    statusBarIconBrightness: Brightness.dark,
-    statusBarBrightness: Brightness.light,
   ));
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
@@ -67,9 +63,6 @@ class MyApp extends StatelessWidget {
     DebugServices().logInfo(
       "Token: ${StorageService().getData(AuthConstants.accessToken)}",
     );
-
-
-
     return GetMaterialApp(
       title: 'Najwa Brighach',
       debugShowCheckedModeBanner: false,
@@ -79,12 +72,10 @@ class MyApp extends StatelessWidget {
       ),
       initialRoute: initialRoute,
       getPages: AppRoutes.routes,
-      // home: NotGetCertificateScreen(),
       builder: EasyLoading.init(),
     );
   }
 }
-
 
 
 

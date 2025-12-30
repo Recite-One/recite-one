@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:najwa_brighach/core/const/app_colors.dart';
 import 'package:najwa_brighach/core/const/app_sizes.dart';
@@ -55,20 +54,4 @@ class NavBarController extends GetxController {
     Image.asset(IconsPath.review, height: getHeight(35), width: getWidth(28)),
     Image.asset(IconsPath.profile1, height: getHeight(35), width: getWidth(40)),
   ];
-
-
-
-
-  @override
-  void onInit() {
-    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-      systemNavigationBarColor: Colors.white,
-      systemNavigationBarIconBrightness: Brightness.dark,
-      statusBarColor: Colors.transparent,
-      statusBarIconBrightness: Brightness.dark,
-      statusBarBrightness: Brightness.light,
-    ));
-    super.onInit();
-  }
-
 }

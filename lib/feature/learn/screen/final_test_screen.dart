@@ -265,7 +265,7 @@ class CustomConfirmDialog extends StatelessWidget {
                     ),
                   ),
                 ),
-                SizedBox(width: 10),
+                SizedBox(width: 15),
                 // Yes Button
                 Expanded(
                   child: ElevatedButton(
