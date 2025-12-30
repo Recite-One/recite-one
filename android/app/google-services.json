@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "860289067096",
+    "project_id": "najwa-brighach",
+    "storage_bucket": "najwa-brighach.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:860289067096:android:204f752c5cff3b2762c22d",
+        "android_client_info": {
+          "package_name": "com.app.reciteone"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDS3wU-LlsPaY7pKO7IARveo51echr5yJU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:860289067096:android:77c4ec146e75c21762c22d",
+        "android_client_info": {
+          "package_name": "com.example.najwa_brighach"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDS3wU-LlsPaY7pKO7IARveo51echr5yJU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
