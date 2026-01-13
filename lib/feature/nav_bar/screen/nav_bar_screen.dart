@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:najwa_brighach/core/const/app_sizes.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/config/constants/auth_constants.dart';
@@ -26,6 +27,7 @@ class NavBarScreen extends StatelessWidget {
         builder: (controller) => controller.screens[controller.currentIndex],
       ),
 
+      /// Bottom navigation using BottomAppBar for full control
       bottomNavigationBar: GetX<NavBarController>(
         builder: (controller) {
           return SafeArea(
@@ -70,7 +72,7 @@ class NavBarScreen extends StatelessWidget {
                               : '',
                           style: TextStyle(
                             fontWeight: FontWeight.w400,
-                            fontSize: 18,
+                            fontSize: getWidth(18),
                             color: isActive
                                 ? AppColors.primaryColor
                                 : AppColors.primaryTextColor,
