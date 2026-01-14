@@ -28,9 +28,6 @@ import 'complete_lesson_controller.dart';
 import 'document_type_widget.dart';
 
 class QuestionCheck extends StatelessWidget {
-
-
-
   QuestionCheck({
     super.key,
     required this.questions,
@@ -73,7 +70,6 @@ class QuestionCheck extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     controller.currentPage.value = 0;
     DebugServices().logInfo("Question List: $questions");
 
@@ -228,7 +224,7 @@ class QuestionCheck extends StatelessWidget {
                                                               Gap(8),
                                                               Center(
                                                                 child: GestureDetector(
-                                                                  onTap: ()async {
+                                                                  onTap: () async {
                                                                     Get.find<
                                                                               LearnController
                                                                             >()
@@ -236,11 +232,19 @@ class QuestionCheck extends StatelessWidget {
                                                                             .value =
                                                                         "";
 
-                                                                    final audioController = Get.find<AudioPlayerController>();
+                                                                    final audioController =
+                                                                        Get.find<
+                                                                          AudioPlayerController
+                                                                        >();
 
-                                                                    await audioController.audioPlayer.stop();
+                                                                    await audioController
+                                                                        .audioPlayer
+                                                                        .stop();
 
-                                                                    audioController.isPlaying.value = false;
+                                                                    audioController
+                                                                            .isPlaying
+                                                                            .value =
+                                                                        false;
                                                                     Get.back();
                                                                     Get.back();
                                                                   },
@@ -337,79 +341,97 @@ class QuestionCheck extends StatelessWidget {
                                             //     ),
                                             //   ),
                                             // ),
-                                            Align(
-                                              alignment: Alignment.centerRight,
-                                              child: isFavoriteQuestion == true ? GestureDetector(
-                                                  onTap: () async {
-                                                    log(
-                                                      "........${q.id}.........",
-                                                    );
+                                            if (isSingleReview != true &&
+                                                isReviewList != true)
+                                              Align(
+                                                alignment:
+                                                    Alignment.centerRight,
+                                                child:
+                                                    isFavoriteQuestion == true
+                                                    ? GestureDetector(
+                                                        onTap: () async {
+                                                          log(
+                                                            "........${q.id}.........",
+                                                          );
 
-                                                    await controller
-                                                        .addBookMark(
-                                                      q.id ?? "",
-                                                    );
-                                                    if (isFavoriteQuestion ??
-                                                        false) {
-                                                      Get.back();
-                                                    }
-                                                    DebugServices().logInfo(
-                                                      q.id ?? "",
-                                                    );
-                                                  },
-                                                  child: Icon(Icons.bookmark, color: Colors.blue,)) :  Obx(
-                                                    () => GestureDetector(
-                                                  onTap: () async {
-                                                    log(
-                                                      "........${q.id}.........",
-                                                    );
-
-                                                    await controller
-                                                        .addBookMark(
-                                                      q.id ?? "",
-                                                    );
-                                                    if (isFavoriteQuestion ??
-                                                        false) {
-                                                      Get.back();
-                                                    }
-                                                    DebugServices().logInfo(
-                                                      q.id ?? "",
-                                                    );
-                                                  },
-                                                  child: Container(
-                                                    decoration: BoxDecoration(
-                                                      shape: BoxShape.circle,
-                                                      border: Border.all(
-                                                        width: 2,
-                                                        color: AppColors
-                                                            .primaryThemeColor,
-                                                      ),
-                                                    ),
-                                                    padding:
-                                                    const EdgeInsets.all(2),
-                                                    child: Icon(
-                                                      controller
-                                                          .isBookmarked(
-                                                        q.id ?? "",
+                                                          await controller
+                                                              .addBookMark(
+                                                                q.id ?? "",
+                                                              );
+                                                          if (isFavoriteQuestion ??
+                                                              false) {
+                                                            Get.back();
+                                                          }
+                                                          DebugServices()
+                                                              .logInfo(
+                                                                q.id ?? "",
+                                                              );
+                                                        },
+                                                        child: Icon(
+                                                          Icons.bookmark,
+                                                          color: Colors.blue,
+                                                        ),
                                                       )
-                                                          .value ||
-                                                          (qIndex <
-                                                              questions
-                                                                  .length &&
-                                                              questions[qIndex]
-                                                                  .isSaved ==
-                                                                  true)
-                                                          ? Icons.bookmark
-                                                          : Icons.bookmark_outline,
+                                                    : Obx(
+                                                        () => GestureDetector(
+                                                          onTap: () async {
+                                                            log(
+                                                              "........${q.id}.........",
+                                                            );
 
-                                                      size: 25,
-                                                      color: AppColors
-                                                          .primaryThemeColor,
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
+                                                            await controller
+                                                                .addBookMark(
+                                                                  q.id ?? "",
+                                                                );
+                                                            if (isFavoriteQuestion ??
+                                                                false) {
+                                                              Get.back();
+                                                            }
+                                                            DebugServices()
+                                                                .logInfo(
+                                                                  q.id ?? "",
+                                                                );
+                                                          },
+                                                          child: Container(
+                                                            decoration: BoxDecoration(
+                                                              shape: BoxShape
+                                                                  .circle,
+                                                              border: Border.all(
+                                                                width: 2,
+                                                                color: AppColors
+                                                                    .primaryThemeColor,
+                                                              ),
+                                                            ),
+                                                            padding:
+                                                                const EdgeInsets.all(
+                                                                  2,
+                                                                ),
+                                                            child: Icon(
+                                                              controller
+                                                                          .isBookmarked(
+                                                                            q.id ??
+                                                                                "",
+                                                                          )
+                                                                          .value ||
+                                                                      (qIndex <
+                                                                              questions.length &&
+                                                                          questions[qIndex].isSaved ==
+                                                                              true)
+                                                                  ? Icons
+                                                                        .bookmark
+                                                                  : Icons
+                                                                        .bookmark_outline,
+
+                                                              size: 25,
+                                                              color: AppColors
+                                                                  .primaryThemeColor,
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      ),
+                                              )
+                                            else
+                                              SizedBox(height: 24),
 
                                             Gap(24),
                                             Expanded(
@@ -670,21 +692,19 @@ Widget nextButton({
   bool? isFavoriteQuestion,
   bool? isReviewList,
 }) {
-
-
-
   return CustomSubmitButton(
     text: "تابع",
     onTap: () async {
-
-
       final audioController = Get.find<AudioPlayerController>();
       audioController.audioPlayer.stop();
       audioController.isPlaying.value = false;
       final prefs = SharedPreferencesHelper();
-      var id=prefs.getString(TokenKey.qId);
+      var id = prefs.getString(TokenKey.qId);
 
-      final videoQuestionPlayer = Get.put(VideoQuestionPlayer( videoUrl: ''),tag:id );
+      final videoQuestionPlayer = Get.put(
+        VideoQuestionPlayer(videoUrl: ''),
+        tag: id,
+      );
       videoQuestionPlayer.pause();
 
       log("..........................aid........${questionId}");
@@ -694,7 +714,6 @@ Widget nextButton({
       log("audio.................................");
 
       log("audio.................................");
-
 
       final lastQuestionId = questions.last.id.toString();
       final currentQuestionId = questionId.toString();
@@ -711,7 +730,7 @@ Widget nextButton({
           q: q,
           totalQuestions: questions.length,
           questions: questions,
-          lessonId: lessonId ,
+          lessonId: lessonId,
         );
         return;
       }

@@ -12,13 +12,12 @@ class _AutoToggleCircleState extends State<AutoToggleCircle> {
 
   void _onButtonClick() async {
     setState(() {
-      _isBig = true; // boro hobe
+      _isBig = true;
     });
 
-    await Future.delayed(const Duration(milliseconds: 500)); // kichu time boro thakbe
-
+    await Future.delayed(const Duration(milliseconds: 500));
     setState(() {
-      _isBig = false; // abar chhoto hoye fire jabe
+      _isBig = false;
     });
   }
 
@@ -28,8 +27,8 @@ class _AutoToggleCircleState extends State<AutoToggleCircle> {
       mainAxisSize: MainAxisSize.min,
       children: [
         AnimatedContainer(
-          duration: const Duration(milliseconds: 400), // slightly longer
-          curve: Curves.easeInOutBack, // smooth bounce effect
+          duration: const Duration(milliseconds: 400),
+          curve: Curves.easeInOutBack,
           width: _isBig ? 200 : 100,
           height: _isBig ? 200 : 100,
           decoration: const BoxDecoration(

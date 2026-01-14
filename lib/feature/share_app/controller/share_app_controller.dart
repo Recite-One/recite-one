@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 class ShareAppController extends GetxController {
   TextEditingController linkController = TextEditingController();
 
-RxString link="https://apps.apple.com/us/app/recite-one/id6756200836".obs;
+RxString link="https://play.google.com/store/apps/details?id=com.app.reciteone".obs;
 
 
 }

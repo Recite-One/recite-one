@@ -180,7 +180,10 @@ class Lesson {
   }
 }
 
+
 class Question {
+  String? questionId;
+
   final String? id;
   final String? type;
   final String? title;
@@ -200,6 +203,7 @@ class Question {
   final String? lessonImage;
 
   Question({
+    this.questionId,
     this.id,
     this.type,
     this.title,
@@ -221,6 +225,8 @@ class Question {
 
   factory Question.fromJson(Map<String, dynamic> json) {
     return Question(
+      // ✅ questionId add kora hoyeche
+      questionId: json['questionId'],
       id: json['id'],
       type: json['type'],
       title: json['title'],
@@ -239,7 +245,7 @@ class Question {
       // ✅ Safe conversion for isSaved
       isSaved: (json['isSaved'] is bool)
           ? json['isSaved']
-          : (json['isSaved'].toString().toLowerCase() == 'true'),
+          : (json['isSaved']?.toString().toLowerCase() == 'true'),
 
       explanation: json['explanation'],
       lessonImage: json['lessonImage'],
@@ -247,6 +253,8 @@ class Question {
   }
 
   Map<String, dynamic> toJson() => {
+    // ✅ questionId add kora hoyeche
+    'questionId': questionId,
     'id': id,
     'type': type,
     'title': title,
@@ -283,7 +291,7 @@ class Question {
 
   @override
   String toString() {
-    return 'Question(id: $id, type: $type, title: $title, point: $point, order: $order, options: $options, answer: $answer, answerId: $answerId, explanation: $explanation, lessonImage: $lessonImage, isSaved: $isSaved)';
+    // ✅ toString-eo questionId add kora hoyeche tracking-er jonno
+    return 'Question(questionId: $questionId, id: $id, type: $type, title: $title, point: $point, order: $order, options: $options, answer: $answer, answerId: $answerId, explanation: $explanation, lessonImage: $lessonImage, isSaved: $isSaved)';
   }
 }
-

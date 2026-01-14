@@ -51,17 +51,20 @@ class _QuizAudioPlayerState extends State<QuizAudioPlayer> {
             SizedBox(width: 10),
 
             Expanded(
-              child: Slider(
-                activeColor: AppColors.white,
-                inactiveColor: Color(0xFFD3D3D3),
-                value: pos.inSeconds.toDouble(),
-                min: 0,
-                max: dur.inSeconds.toDouble() > 0 ? dur.inSeconds.toDouble() : 1,
-                onChanged: (value) {
-                  audioPlayerController.seek(Duration(seconds: value.toInt()));
-                },
-              ),
+            child: Slider(
+            activeColor: AppColors.white,
+            inactiveColor: const Color(0xFFD3D3D3),
+            value: pos.inSeconds.toDouble().clamp(
+            0.0,
+            dur.inSeconds.toDouble() > 0 ? dur.inSeconds.toDouble() : 1.0
             ),
+            min: 0,
+            max: dur.inSeconds.toDouble() > 0 ? dur.inSeconds.toDouble() : (pos.inSeconds.toDouble() > 0 ? pos.inSeconds.toDouble() : 1.0),
+      onChanged: (value) {
+      audioPlayerController.seek(Duration(seconds: value.toInt()));
+      },
+      ),
+      ),
 
             GestureDetector(
               onTap: () {

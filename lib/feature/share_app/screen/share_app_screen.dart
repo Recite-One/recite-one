@@ -13,7 +13,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:share_plus/share_plus.dart'; // নিশ্চিত করুন এই প্যাকেজটি ইমপোর্ট করা আছে
+import 'package:share_plus/share_plus.dart';
 
 class ShareAppScreen extends StatelessWidget {
   ShareAppScreen({super.key});
@@ -27,7 +27,6 @@ class ShareAppScreen extends StatelessWidget {
         color: AppColors.shareAppBg,
         child: Column(
           children: [
-            /// Top Section
             Container(
               width: double.infinity,
               padding: EdgeInsets.only(
@@ -117,7 +116,7 @@ class ShareAppScreen extends StatelessWidget {
                           Expanded(
                             child: Obx(() => Text(
                               controller.link.value,
-                              textDirection: TextDirection.ltr, // লিংকের জন্য LTR ভালো
+                              textDirection: TextDirection.ltr,
                               textAlign: TextAlign.left,
                               style: const TextStyle(
                                 fontSize: 16,
@@ -176,11 +175,9 @@ class ShareAppScreen extends StatelessWidget {
                     CustomSubmitButton(
                       text: "ادعُ أصدقاءك",
                       onTap: () {
-                        // শেয়ার করার টেক্সট
                         final String shareText = "أنصحك بتجربة هذا التطبيق! أستخدمه لتعلّم التجويد وأظنّ أنّك ستجده مفيدًا\n\n"
                             "${controller.link.value}";
 
-                        // iPad এর জন্য পজিশন সেট করা
                         final box = context.findRenderObject() as RenderBox?;
 
                         Share.share(

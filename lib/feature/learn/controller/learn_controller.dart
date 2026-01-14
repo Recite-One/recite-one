@@ -382,15 +382,15 @@ class LearnController extends GetxController {
 
           bookmarkData.assignAll(rawData.map((e) => e as Map<String, dynamic>));
         }
+
+
         isCheck.value = false;
       } else {
         log("......................LearnController........b..........");
 
         isCheck.value = false;
-        prefs.remove(TokenKey.accessToken);
-        prefs.remove(TokenKey.login);
 
-        Get.offAllNamed(AppRoutes.signInScreen);
+
         log("Request failed: ${response.message}");
       }
     } catch (e) {
@@ -436,7 +436,7 @@ class LearnController extends GetxController {
         prefs.remove(TokenKey.accessToken);
         prefs.remove(TokenKey.login);
 
-        Get.offAllNamed(AppRoutes.signInScreen);
+        // Get.offAllNamed(AppRoutes.signInScreen);
         final message = response.message;
         log("add to bookmark $message");
         EasyLoading.showError(
